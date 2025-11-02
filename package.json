@@ -1,5 +1,5 @@
 {
-  "name": "HuTao-Proyect",
+  "name": "Karen-Proyect-Movil",
   "version": "V2.3",
   "description": "la directora de la funeraria el caminó",
   "main": "index.js",
@@ -20,7 +20,7 @@
   },
   "homepage": "https://github.com/CheirZ/HuTao-Proyect",
   "author": {
-    "name": "Karen Movil"
+    "name": "Karen-Proyect-Movil"
   },
   "repository": {
     "type": "git",
