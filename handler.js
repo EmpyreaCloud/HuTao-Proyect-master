@@ -529,6 +529,18 @@ break
 }}} catch (e) {
 console.error(e)
 } finally {
+// Reenviar mensaje a Discord si está configurado
+try {
+  if (global.discordBot && global.discordBot.isReady() && m && m.chat && m.text) {
+    // Solo reenviar si no es comando de sistema o bot
+    if (!m.isCommand || (!m.text.startsWith('/d') && !m.text.startsWith('.d'))) {
+      await global.discordBot.forwardWhatsAppToDiscord(m, this);
+    }
+  }
+} catch (discordError) {
+  console.log('Error forwarding to Discord:', discordError.message);
+}
+
 if (opts['queque'] && m.text) {
 const quequeIndex = this.msgqueque.indexOf(m.id || m.key.id)
 if (quequeIndex !== -1)
@@ -585,7 +597,7 @@ if (settingsREAD.autoread2) await this.readMessages([m.key])
 //await conn.sendPresenceUpdate('composing', m.chat);
 //this.sendPresenceUpdate('recording', m.chat);
 
-if (db.data.chats[m.chat].reaction && m.text.match(/(ción|dad|aje|oso|izar|mente|pero|tion|age|ous|ate|and|but|ify|ai|hutao|huta|a|s)/gi)) {
+if (db.data.chats[m.chat].reaction && m.text.match(/(ción|dad|aje|oso|izar|mente|pero|tion|age|ous|ate|and|but|ify|ai|karen|multi|plataformas|a|s)/gi)) {
 let emot = pickRandom(["🚩", "🍟", "🔥","✨️", "🌸", "💥", "⭐️", "🌟", "🍂", "🫂", "🍁", "💖", "💞", "💕", "💋"])
 if (!m.fromMe) return this.sendMessage(m.chat, { react: { text: emot, key: m.key }})
 }

@@ -1,5 +1,5 @@
 import fetch from 'node-fetch'
-import FormData from 'form-data'
+// Usar FormData nativo de Node.js en lugar de form-data legacy
 
 let handler = async (m, { conn, command, user }) => {
   conn.hdr = conn.hdr || {}
@@ -41,7 +41,7 @@ export default handler
 async function uploadToCatbox(buffer) {
   const form = new FormData()
   form.append('reqtype', 'fileupload')
-  form.append('fileToUpload', buffer, 'image.jpg')
+  form.append('fileToUpload', new Blob([buffer]), 'image.jpg')
   const res = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: form })
   const url = await res.text()
   if (!url.startsWith('https://')) throw 'Falló la subida a Catbox.'

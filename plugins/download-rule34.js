@@ -94,7 +94,7 @@ if (!db.data.chats[m.chat].nsfw && m.isGroup) return m.reply('🚩 *¡Estos coma
       if (!imageResponse.ok) {
         throw new Error('Error al descargar la imagen');
       }
-      const imageBuffer = await imageResponse.buffer();
+      const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
       db[post.file_url] = Date.now();
 
       const mediaMessage = await prepareWAMessageMedia({ image: imageBuffer }, { upload: conn.waUploadToServer });

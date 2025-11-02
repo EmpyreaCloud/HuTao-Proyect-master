@@ -183,7 +183,7 @@ const pp = await conn.profilePictureUrl(who, 'image').catch(_ => 'https://telegr
         title: "🤖 HuTao Android System",
         body: "⚡ Optimizado para Android - Caracteres Avanzados",
         thumbnailUrl: pp,
-        sourceUrl: global.channelURL || "https://github.com/CheirZ/HuTao-Proyect",
+        sourceUrl: global.channelURL || "https://github.com/EmpyreaCloud/Karen-Proyect-IA",
         mediaType: 1,
         showAdAttribution: true,
         renderLargerThumbnail: true

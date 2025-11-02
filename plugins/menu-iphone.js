@@ -184,7 +184,7 @@ const pp = await conn.profilePictureUrl(who, 'image').catch(_ => 'https://telegr
         title: "🍎 HuTao iOS System",
         body: "📱 Optimizado para iPhone - Caracteres Seguros",
         thumbnailUrl: pp,
-        sourceUrl: global.channelURL || "https://github.com/CheirZ/HuTao-Proyect",
+        sourceUrl: global.channelURL || "https://github.com/EmpyreaCloud/Karen-Proyect-IA",
         mediaType: 1,
         showAdAttribution: true,
         renderLargerThumbnail: true

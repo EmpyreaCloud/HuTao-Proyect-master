@@ -74,7 +74,7 @@ HOLA *%name*! %greeting
 ▸ /ia [pregunta] - ChatGPT
 
 ┌────────────────────────┐
-│     © HUTAO SYSTEM       │
+│     © KAREN MULTI-PLATAFORMAS SYSTEM       │
 └────────────────────────┘`
 
 let handler = async (m, { conn, usedPrefix: _p, __dirname }) => {
@@ -136,10 +136,10 @@ let handler = async (m, { conn, usedPrefix: _p, __dirname }) => {
       contextInfo: {
         mentionedJid: [m.sender],
         externalAdReply: {
-          title: "🎯 HuTao Platform Selector",
+          title: "🎯 Karen Multi-Plataformas Platform Selector",
           body: "📱 Selecciona tu plataforma - Android o iPhone",
           thumbnailUrl: pp,
-          sourceUrl: global.channelURL || "https://github.com/CheirZ/HuTao-Proyect",
+          sourceUrl: global.channelURL || "https://github.com/EmpyreaCloud/Karen-Proyect-IA",
           mediaType: 1,
           showAdAttribution: true,
           renderLargerThumbnail: true

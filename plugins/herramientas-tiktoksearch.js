@@ -38,7 +38,7 @@ let handler = async (message, { conn, text, usedPrefix, command }) => {
           title: 'ఌ︎☾︎Dᴇsᴄᴀʀɢᴀs🝮︎︎︎❦︎',
           body: '*＊✿❀𝐇𝐮𝐓𝐚𝐨-𝐌𝐃❀✿＊*',
           previewType: 0, 
-          thumbnail: logo5,
+          thumbnailUrl: global.logo5 || 'https://telegra.ph/file/f8324d9798fa2ed2317bc.png',
           sourceUrl: cn 
         }
       }

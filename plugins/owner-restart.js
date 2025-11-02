@@ -1,7 +1,7 @@
 let handler = async (m, { conn, usedPrefix, command }) => {
 
     try {
-        m.reply(`[ ✿ ] *HuTao* se estará reiniciando...\n> Espere mienstras el Socket se reinicia. (✿❛◡❛)`)
+        m.reply(`[ ✿ ] *Karen Multi-Plataformas* se estará reiniciando...\n> Espere mienstras el Socket se reinicia. (✿❛◡❛)`)
         setTimeout(() => {
             process.exit(0)
         }, 3000) 

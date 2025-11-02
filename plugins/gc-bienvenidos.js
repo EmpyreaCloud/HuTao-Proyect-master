@@ -9,12 +9,12 @@ let handler = async (m, { conn }) => {
         },
         message: {
             videoMessage: { 
-                title: 'Hutao-Md', 
+                title: 'Karen Multi-Plataformas-Md', 
                 h: `Hmm`,
                 seconds: '99999', 
                 gifPlayback: true, 
-                caption: '❣︎✿︎𝐛𝐢𝐞𝐧𝐯𝐞𝐧𝐢𝐝𝐨㋛︎ఌ︎', 
-                jpegThumbnail: logo5
+                caption: '❣︎✿︎𝐛𝐢𝐞𝐧𝐯𝐞𝐧𝐢𝐝𝐨㋛︎ఌ︎'
+                // Eliminamos jpegThumbnail para evitar errores de codificación
             }
         }
     };
@@ -29,12 +29,25 @@ let handler = async (m, { conn }) => {
 
         const mentionedJid = groupMetadata.participants.map(v => v.id);
 
-        await conn.sendMessage(m.chat, {
-            video: { url: video },
-            caption: str,
-            gifPlayback: true,
-            mentions: mentionedJid
-        }, { quoted: fakegif });
+        try {
+            await conn.sendMessage(m.chat, {
+                video: { url: video },
+                caption: str,
+                gifPlayback: true,
+                mentions: mentionedJid
+            }, { quoted: fakegif });
+        } catch (error) {
+            console.error('Error enviando mensaje de bienvenida:', error);
+            // Envío alternativo sin video si falla
+            try {
+                await conn.sendMessage(m.chat, {
+                    text: str,
+                    mentions: mentionedJid
+                });
+            } catch (fallbackError) {
+                console.error('Error en envío alternativo:', fallbackError);
+            }
+        }
     }
 };
 

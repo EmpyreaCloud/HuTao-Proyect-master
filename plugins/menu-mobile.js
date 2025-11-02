@@ -5,7 +5,7 @@ let handler = async (m, { conn, usedPrefix }) => {
     
     let iphoneCompatibleMenu = `
 ========================
-⚡ HUTAO CYBER MOBILE ⚡
+⚡ KAREN MULTI-PLATAFORMAS CYBER MOBILE ⚡
 ========================
 
 USER: *${name}*
@@ -54,7 +54,7 @@ ${usedPrefix}ping - Connection
 📱 iPhone | 🤖 Android | 💻 Web
 
 ========================
-© HUTAO CYBER SYSTEM
+© KAREN MULTI-PLATAFORMAS CYBER SYSTEM
 ========================
     `
 
@@ -68,7 +68,7 @@ ${usedPrefix}ping - Connection
       caption: iphoneCompatibleMenu.trim(),
       contextInfo: {
         externalAdReply: {
-          title: "📱 HuTao Mobile - iPhone Compatible",
+          title: "📱 Karen Multi-Plataformas Mobile - iPhone Compatible",
           body: "⚡ Cyber System - iPhone Optimized",
           thumbnailUrl: pp,
           sourceUrl: global.channelURL || "https://github.com/CheirZ",

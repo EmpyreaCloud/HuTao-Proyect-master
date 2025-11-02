@@ -25,7 +25,7 @@ fechaBio = biografia[0].setAt ? new Date(biografia[0].setAt).toLocaleDateString(
   
   // Verificar formato del texto
   if (!text || !Reg.test(text)) {
-    return conn.reply(m.chat, `⚠️ FORMATO INCORRECTO\n\n▸ Uso correcto: ${usedPrefix + command} nombre.edad\n▸ Ejemplo: ${usedPrefix + command} HuTao.18\n\n╔══════════════════════════╗\n║   REGISTRO REQUERIDO     ║\n╚══════════════════════════╝`, m);
+    return conn.reply(m.chat, `⚠️ FORMATO INCORRECTO\n\n▸ Uso correcto: ${usedPrefix + command} nombre.edad\n▸ Ejemplo: ${usedPrefix + command} Karen.18\n\n╔══════════════════════════╗\n║   REGISTRO REQUERIDO     ║\n╚══════════════════════════╝`, m);
   }
   
   let [_, name, splitter, age] = text.match(Reg);
@@ -87,13 +87,13 @@ fechaBio = biografia[0].setAt ? new Date(biografia[0].setAt).toLocaleDateString(
 
 ╔══════════════════════════╗
 ║  🌐 BIENVENIDO AL CYBER  ║
-║     SISTEMA HUTAO        ║
+║     SISTEMA KAREN MULTI-PLATAFORMAS        ║
 ╚══════════════════════════╝
 
 ▸ Usa /menu para explorar comandos
 ▸ Disfruta del sistema neural!`;
 
-  await conn.sendFile(m.chat, pp, 'hutao.jpg', caption, m);
+  await conn.sendFile(m.chat, pp, 'karen.jpg', caption, m);
   
 };
 handler.help = ['verificar', 'reg'];

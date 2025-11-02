@@ -1,4 +1,5 @@
 process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '1'
+import './lib/deprecation-suppressor.js' // Suprimir warnings de deprecación conocidos
 import './settings.js'
 // import './plugins/_allfake.js'
 import { setupMaster, fork } from 'cluster'
@@ -19,6 +20,7 @@ import syntaxerror from 'syntax-error'
 import { tmpdir } from 'os'
 import { format } from 'util'
 import boxen from 'boxen'
+import helper from './lib/helper.js'
 import P from 'pino'
 import pino from 'pino'
 import Pino from 'pino'
@@ -46,12 +48,12 @@ let { say } = cfonts
 
 console.log(chalk.magentaBright('\nIniciando...'))
 
-say('HuTao', {
+say('Karen Multi-Plataformas', {
   font: 'simple',
   align: 'left',
   gradient: ['green', 'white']
 })
-say('Made With CheirZ', {
+say('Karen Proyect IA ©™ Power By Empyrea Segurity Cloud IA ®™', {
   font: 'console',
   align: 'center',
   colors: ['cyan', 'magenta', 'yellow']
@@ -183,6 +185,42 @@ maxIdleTimeMs: 60000,
 };
 
 globalThis.conn = makeWASocket(connectionOptions);
+
+// Discord Integration
+import DiscordIntegration from './lib/discord-integration.js';
+global.discordBot = new DiscordIntegration();
+
+// Setup Discord event listeners
+global.discordBot.on('discord-ready', (user) => {
+  console.log(`💬 Discord bot connected: ${user.tag}`);
+});
+
+global.discordBot.on('discord-to-whatsapp', async (data) => {
+  const whatsappChatId = global.discordBot.getWhatsAppChatId(data.channel);
+  if (whatsappChatId && global.conn) {
+    const message = `📱 **${data.author.displayName}** (Discord)\n${data.content}`;
+    await global.conn.sendMessage(whatsappChatId, { text: message });
+  }
+});
+
+global.discordBot.on('discord-error', (error) => {
+  console.error('Discord error:', error);
+});
+
+// Initialize Discord if token is available
+if ((global.discordToken && global.discordToken.trim() !== '') || process.env.DISCORD_TOKEN) {
+  global.discordBot.initialize().then((success) => {
+    if (success) {
+      console.log('🤖 Karen Multi-Plataformas Discord integration initialized');
+    } else {
+      console.log('⚠️ Karen Multi-Plataformas Discord integration failed to initialize');
+    }
+  });
+} else {
+  console.log('ℹ️ Discord integration disabled (no token configured)');
+  console.log('💡 To enable Discord: Set global.discordToken in settings.js');
+  console.log('📖 See DISCORD_TOKEN_FIX.md for detailed instructions');
+}
 
 if (!fs.existsSync(`./${sessions}/creds.json`)) {
 if (opcion === '2' || methodCode) {
@@ -514,9 +552,13 @@ const filenames = readdirSync(tmpDir)
 filenames.forEach(file => {
 const filePath = join(tmpDir, file)
 unlinkSync(filePath)})
-console.log(chalk.gray(`→ Archivos de la carpeta TMP eliminados`))
+// Log reducido con smartLog (máximo cada 5 minutos)
+helper.smartLog(chalk.gray(`→ Limpieza TMP completada`), 'info', 300000) // 5 minutos
 } catch {
-console.log(chalk.gray(`→ Los archivos de la carpeta TMP no se pudieron eliminar`));
+// Solo loguear errores de limpieza si verbose está activo
+if (global.verboseLogging) {
+  console.log(chalk.gray(`→ Los archivos de la carpeta TMP no se pudieron eliminar`));
+}
 }}, 30 * 1000) 
 
 // Sessions Subs

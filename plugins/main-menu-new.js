@@ -31,7 +31,7 @@ let tags = {
 
 const defaultMenu = {
   before: `┌─── ⋆⋅☆⋅⋆ ───┐
-   🌟 *HuTao Bot* 🌟
+   🌟 *Karen Multi-Plataformas Bot* 🌟
 └─── ⋆⋅☆⋅⋆ ───┘
 
 ¡Hola *%name*! %greeting
@@ -66,7 +66,7 @@ const defaultMenu = {
   footer: `┗━━━━━━━━━━━━━━━━━━━┛`,
   after: `
 ┏━━━━━━━━━━━━━━━━━━━┓
-┃ 💝 *¡Gracias por usar HuTao Bot!*
+┃ 💝 *¡Gracias por usar Karen Multi-Plataformas Bot!*
 ┃ 
 ┃ 📢 Para soporte únete a nuestro canal:
 ┃ https://whatsapp.com/channel/ejemplo
@@ -77,7 +77,7 @@ const defaultMenu = {
 ┃ 🎯 *Desarrollado con ❤️ por CheirZ*
 ┗━━━━━━━━━━━━━━━━━━━┛
 
-> *HuTao Bot - Tu asistente virtual de confianza* ✨`,
+> *Karen Multi-Plataformas Bot - Tu asistente virtual de confianza* ✨`,
 }
 
 let handler = async (m, { conn, usedPrefix: _p, __dirname }) => {
@@ -189,10 +189,10 @@ const pp = await conn.profilePictureUrl(who, 'image').catch(_ => 'https://telegr
     contextInfo: {
       mentionedJid: [m.sender],
       externalAdReply: {
-        title: "🌟 HuTao Bot - Menú Principal",
+        title: "🌟 Karen Multi-Plataformas Bot - Menú Principal",
         body: "📱 Compatible con iPhone y Android",
         thumbnailUrl: pp,
-        sourceUrl: global.channelURL || "https://github.com/CheirZ/HuTao-Proyect",
+        sourceUrl: global.channelURL || "https://github.com/EmpyreaCloud/Karen-Proyect-IA",
         mediaType: 1,
         showAdAttribution: true,
         renderLargerThumbnail: true
@@ -204,10 +204,10 @@ const pp = await conn.profilePictureUrl(who, 'image').catch(_ => 'https://telegr
     // Menú de respaldo en caso de error
     let fallbackMenu = `
 ┌─── ⋆⋅☆⋅⋆ ───┐
-   🌟 *HuTao Bot* 🌟
+   🌟 *Karen Multi-Plataformas Bot* 🌟
 └─── ⋆⋅☆⋅⋆ ───┘
 
-¡Hola! Soy HuTao Bot 🤖
+¡Hola! Soy Karen Multi-Plataformas Bot 🤖
 
 🎯 *Comandos principales:*
 • /menu - Ver menú completo
