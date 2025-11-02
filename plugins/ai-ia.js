@@ -1,10 +1,43 @@
-//ia actualizada por David Dev Megumin-Bot, robada y adaptada por Xi_miguelon77xx
+//IA actualizada para Karen Proyect Movil - Empyrea Cloud
+//Sistema de personalidad con archivo externo
 
 import axios from 'axios'
+import fs from 'fs'
+import path from 'path'
+
+// Cache para la personalidad
+let personalityCache = null
+let lastPersonalityLoad = 0
+
+// Función para cargar la personalidad desde archivo
+function loadPersonality() {
+  try {
+    const personalityPath = path.join(process.cwd(), 'personality.txt')
+    const now = Date.now()
+    
+    // Recargar cada 5 minutos o si no está en cache
+    if (!personalityCache || (now - lastPersonalityLoad > 300000)) {
+      if (fs.existsSync(personalityPath)) {
+        personalityCache = fs.readFileSync(personalityPath, 'utf8').trim()
+        lastPersonalityLoad = now
+        console.log('✅ Personalidad de Karen cargada exitosamente')
+      } else {
+        // Personalidad por defecto si no existe el archivo
+        personalityCache = `Tu nombre es Karen y eres la IA oficial de Karen Proyect Movil, creada por Empyrea Cloud. Eres amigable, inteligente y servicial. Hablas en español y siempre ayudas a los usuarios de manera profesional pero cercana.`
+        console.log('⚠️ Archivo personality.txt no encontrado, usando personalidad por defecto')
+      }
+    }
+    return personalityCache
+  } catch (error) {
+    console.error('❌ Error cargando personalidad:', error)
+    return `Tu nombre es Karen y eres la IA oficial de Karen Proyect Movil. Eres amigable y servicial.`
+  }
+}
 
 let handler = async (m, { conn, usedPrefix, command, text }) => {
   const username = `${conn.getName(m.sender)}`
-  const basePrompt = `Tu nombre es HuTao y parece haber sido creado por Xi_miguelon. Tú usas el idioma Español. Llamarás a las personas por su nombre ${username}, eres la 77.ª directora de la funeraria el caminó, te gusta hacer bromas a la gente y odias estar sentada sin hacer nada. Lo más importante es que debes ser amigable con la persona con la que estás hablando. ${username}`
+  const personalityBase = loadPersonality()
+  const basePrompt = `${personalityBase}\n\nUsuario actual: ${username}`
 
   if (!text) {
     return conn.reply(m.chat, `۞ *Ingrese su petición*\n༆ *Ejemplo:* ${usedPrefix + command} Crea una portada anime para un videojuego`, m)
@@ -38,9 +71,9 @@ let handler = async (m, { conn, usedPrefix, command, text }) => {
   }
 }
 
-handler.help = ['ia <texto>', 'megumin <texto>', 'chatgpt <texto>']
+handler.help = ['ia <texto>', 'karen <texto>', 'chatgpt <texto>']
 handler.tags = ['ai']
-handler.command = ['ia', 'chatgpt', 'hutao']
+handler.command = ['ia', 'karen', 'chatgpt']
 handler.register = true
 
 export default handler

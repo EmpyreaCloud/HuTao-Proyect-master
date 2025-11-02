@@ -16,7 +16,7 @@ const handler = async (m, {conn, args, usedPrefix, command}) => {
   } catch (e) {
     m.reply(e + '');
     text = args.join(' ');
-    if (!text) throw `*シ︎ Te Faltó Un Texto*\n\nEjemplo:\n- !tts Hola HuTao`;
+    if (!text) throw `*シ︎ Te Faltó Un Texto*\n\nEjemplo:\n- !tts Hola Karen`;
     res = await tts(text, defaultLang);
   } finally {
     if (res) conn.sendFile(m.chat, res, 'tts.opus', null, m, true);

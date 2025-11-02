@@ -124,7 +124,7 @@ if (!db.data.chats[m.chat].nsfw && m.isGroup) return m.reply('🚩 *¡Estos coma
               text: `✨️ RESULTADO DE: ${text}`
             }),
             footer: proto.Message.InteractiveMessage.Footer.create({
-              text: "❤️‍🔥 HuTao-Proyect ❤️‍🔥"
+              text: "❤️‍🔥 Karen Proyect Movil ❤️‍🔥"
             }),
             header: proto.Message.InteractiveMessage.Header.create({
               hasMediaAttachment: false

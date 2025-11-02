@@ -23,22 +23,26 @@ const handler = async (m, { conn, usedPrefix }) => {
   const speed = neww - old;
     await conn.sendMessage(m.chat, { react: { text: '🥀', key: m.key } })
   const info = `
-
-╭━━━━━━･❪ ❁ ❫ ･━━━━━━
-│➸ *𖨆Actividad*
-│➸ *${uptime}*
+╭━━━━━━･❪ 👑 ❫ ･━━━━━━
+│➸ *🤖 Karen Proyect Movil*
+│➸ *⏱️ Actividad: ${uptime}*
 │
 │•°•°•°•°•°•°•°•°•°•°•°•°•°•°•°•
 │
-│➸ *𓇽Chats*
-│➸ 𝘊𝘩𝘢𝘵𝘴 𝘗𝘳𝘪𝘷𝘢𝘥𝘰𝘴: *${chats.length - groups.length}*
-│➸ 𝘊𝘩𝘢𝘵𝘴 𝘋𝘦 𝘎𝘳𝘶𝘱𝘰𝘴: *${groups.length}* 
-│➸ 𝘊𝘩𝘢𝘵𝘴 𝘛𝘰𝘵𝘢𝘭𝘦𝘴: *${chats.length}* 
+│➸ *📊 Estadísticas*
+│➸ 💬 Chats Privados: *${chats.length - groups.length}*
+│➸ 👥 Grupos Activos: *${groups.length}* 
+│➸ 📱 Chats Totales: *${chats.length}* 
+│➸ 👤 Usuarios: *${totalreg}*
 │
 │•°•°•°•°•°•°•°•°•°•°•°•°•°•°•°•
 │
-│➸ *＊✿❀𝐇𝐮𝐓𝐚𝐨-𝐌𝐃❀✿＊*
-╰━━━━━━･❪ ❁ ❫ ･━━━━━━❖`.trim();
+│➸ *💎 Moneda: ${global.coinName || 'KarenCoins'}*
+│➸ *🏢 Empyrea Cloud*
+│➸ *📱 Version ${global.vs}*
+│
+│➸ *✨ Karen Proyect Movil ✨*
+╰━━━━━━･❪ 👑 ❫ ･━━━━━━❖`.trim();
   const doc = [
     "pdf",
     "zip",
@@ -50,7 +54,7 @@ const handler = async (m, { conn, usedPrefix }) => {
   const Message = {
     document: { url: `https://chat.whatsapp.com/H5bw4MJucS1BBHnZ9wv3vI` },
     mimetype: `application/${document}`,
-    fileName: `「 𝐇𝐮ⷡ𝐓ⷪ𝐚ⷮ𝐨-𝐌𝐃󠁂󠀧󠁂🈀 」`,
+    fileName: `「 Karen Proyect Movil - Empyrea Cloud 」`,
     fileLength: 99999999999999,
     pageCount: 200,
     contextInfo: {
@@ -60,10 +64,10 @@ const handler = async (m, { conn, usedPrefix }) => {
 showAdAttribution: !![],
             mediaType: 0x1,
             previewType: "PHOTO",
-        title: "𝑩𝒐𝒕 𝑯𝒖𝑻𝒂𝒐-𝑴𝑫",
+        title: "Karen Proyect Movil - Bot WhatsApp",
         thumbnail: imagen10,
         renderLargerThumbnail: !![],
-        sourceUrl: "https://chat.whatsapp.com/KxHaM2J0NWPDR4RU24OmFw",
+        sourceUrl: "https://github.com/EmpyreaCloud/Karen-Multi-Plataformas",
       },
     },
     caption: info,

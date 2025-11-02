@@ -1,3 +1,149 @@
-// - OfcKing >> https://github.com/OfcKing
+// Sistema de matrimonio para Karen Proyect Movil
+// Actualizado y limpio - Empyrea Cloud
 
-const _0x53be3e=_0x12d3;(function(_0x48e270,_0x130d03){const _0x370799=_0x12d3,_0x4f1b5a=_0x48e270();while(!![]){try{const _0x592575=-parseInt(_0x370799(0x82))/0x1+parseInt(_0x370799(0x81))/0x2*(-parseInt(_0x370799(0x75))/0x3)+parseInt(_0x370799(0x85))/0x4+-parseInt(_0x370799(0x8c))/0x5*(parseInt(_0x370799(0xa4))/0x6)+-parseInt(_0x370799(0x70))/0x7*(-parseInt(_0x370799(0x71))/0x8)+parseInt(_0x370799(0x97))/0x9+parseInt(_0x370799(0x84))/0xa;if(_0x592575===_0x130d03)break;else _0x4f1b5a['push'](_0x4f1b5a['shift']());}catch(_0x257bad){_0x4f1b5a['push'](_0x4f1b5a['shift']());}}}(_0x96f0,0x98654));import _0x1a824b from'fs';import _0x59b620 from'path';const marriagesFile=_0x59b620[_0x53be3e(0x87)]('./src/database/casados.json');let proposals={};function loadMarriages(){const _0x386526=_0x53be3e;if(_0x1a824b[_0x386526(0xa0)](marriagesFile)){const _0x49ab90=_0x1a824b[_0x386526(0x91)](marriagesFile,'utf8');return JSON['parse'](_0x49ab90);}else return{};}function saveMarriages(_0x2e0176){const _0x4ad7e7=_0x53be3e;_0x1a824b[_0x4ad7e7(0x89)](marriagesFile,JSON['stringify'](_0x2e0176,null,0x2));}let marriages=loadMarriages();function _0x96f0(){const _0x3b5eaa=['\x20te\x20ha\x20propuesto\x20matrimonio,\x20¿aceptas?\x0a🦋\x20Aceptar::\x20*','existsSync','fun','split','*\x0a\x0a```Difruten\x20el\x20dia\x20de\x20casados```','748686UGlICj','mentionedJid','user','❗️\x20Ocurrió\x20un\x20error.','name','❤️‍🔥\x20Debes\x20mencionar\x20a\x20alguien\x20para\x20aceptar\x20o\x20proponer\x20matrimonio.\x0a•\x20Ejemplo::\x20*','fromMe','Error\x20al\x20leer\x20package.json:','group','getName','28KZhxwH','467344KegRhu','tags','data','*\x20@','1062uLRybc','register','parse','chat','✧\x20Debes\x20ser\x20mayor\x20de\x2018\x20años\x20para\x20casarte.','marry','jid','marry\x20*@usuario*','🦋\x20Este\x20comando\x20solo\x20es\x20funcional\x20en:\x20HuTaoProyect.\x0ahttps://github.com/CheirZ/HuTao-Proyect','sender','test','url','1374BfgHef','705866UstdaA','git+https://github.com/CheirZ/HuTao-Proyect.git','6393680uQBQQc','3378696qCpXQJ','reply','resolve','./package.json','writeFileSync','divorce','✧\x20¡No\x20puedes\x20proponerte\x20matrimonio\x20a\x20ti\x20mismo!','35qnIonA',',\x20@','command','\x20y\x20@','*\x0a>\x20Puedes\x20proponer\x20matrimonio\x20a\x20otra\x20persona.','readFileSync','log','🦋\x20@','HuTao-Proyect','*\x0a>\x20»\x20*Esposo/a\x20@','\x20se\x20han\x20divorciado\x20😿💔.','6561261Vvgnvc','\x20ya\x20está\x20casado/a\x20con:\x20*@','✧\x20Tú\x20no\x20estás\x20casado/a\x20con\x20nadie.','help','❤️‍🔥\x20Ya\x20estás\x20casado/a\x20con\x20*@','age','utf-8','repository'];_0x96f0=function(){return _0x3b5eaa;};return _0x96f0();}function isHutaoProyect(){const _0x4fdcfc=_0x53be3e;try{const _0x1bd86b=JSON[_0x4fdcfc(0x77)](_0x1a824b['readFileSync'](_0x4fdcfc(0x88),_0x4fdcfc(0x9d)));if(_0x1bd86b[_0x4fdcfc(0x6a)]!==_0x4fdcfc(0x94))return![];if(_0x1bd86b[_0x4fdcfc(0x9e)][_0x4fdcfc(0x80)]!==_0x4fdcfc(0x83))return![];return!![];}catch(_0x20b16a){return console['error'](_0x4fdcfc(0x6d),_0x20b16a),![];}}let handler=async(_0x1d657b,{conn:_0x20dedf,command:_0x329923,usedPrefix:_0x277f2a,args:_0x105741})=>{const _0x5778cd=_0x53be3e;if(!isHutaoProyect()){await _0x1d657b['reply'](_0x5778cd(0x7d));return;}const _0x5e2f44=/^(marry)$/i[_0x5778cd(0x7f)](_0x329923),_0x2f770b=/^(divorce)$/i['test'](_0x329923);async function _0x2d0205(_0x1303d0){const _0x2e365b=_0x5778cd;await _0x1d657b[_0x2e365b(0x86)](_0x2e365b(0xa7)),console[_0x2e365b(0x92)](_0x1303d0);}switch(!![]){case _0x5e2f44:let _0x2fe664=global['db'][_0x5778cd(0x73)]['users'][_0x1d657b[_0x5778cd(0x7e)]];if(_0x2fe664[_0x5778cd(0x9c)]<0x12){await _0x1d657b[_0x5778cd(0x86)](_0x5778cd(0x79));return;}let _0x569d43=_0x1d657b[_0x5778cd(0x7e)];if(marriages[_0x569d43]){await _0x20dedf['reply'](_0x1d657b['chat'],_0x5778cd(0x9b)+marriages[_0x569d43]['split']('@')[0x0]+'*\x0a>\x20Puedes\x20divorciarte\x20usando\x20el\x20comando:\x20*'+_0x277f2a+'divorce*',_0x1d657b,{'mentions':[marriages[_0x569d43]]});return;}if(!_0x1d657b[_0x5778cd(0xa5)]||_0x1d657b[_0x5778cd(0xa5)]['length']===0x0){await _0x20dedf['reply'](_0x1d657b[_0x5778cd(0x78)],_0x5778cd(0x6b)+(_0x277f2a+_0x329923)+'\x20@'+_0x20dedf[_0x5778cd(0xa6)][_0x5778cd(0x7b)]['split']('@')[0x0]+'*',_0x1d657b,{'mentions':[_0x20dedf[_0x5778cd(0xa6)][_0x5778cd(0x7b)]]});return;}let _0x5cb590=_0x1d657b[_0x5778cd(0xa5)][0x0];if(marriages[_0x5cb590]){await _0x20dedf[_0x5778cd(0x86)](_0x1d657b[_0x5778cd(0x78)],_0x5778cd(0x93)+_0x5cb590['split']('@')[0x0]+_0x5778cd(0x98)+marriages[_0x5cb590][_0x5778cd(0xa2)]('@')[0x0]+_0x5778cd(0x90),_0x1d657b,{'mentions':[_0x5cb590,marriages[_0x5cb590]]});return;}if(_0x569d43===_0x5cb590){await _0x1d657b[_0x5778cd(0x86)](_0x5778cd(0x8b));return;}if(proposals[_0x5cb590]&&proposals[_0x5cb590]===_0x569d43){delete proposals[_0x5cb590];let _0x2a268e=_0x20dedf[_0x5778cd(0x6f)](_0x569d43),_0x38871f=_0x20dedf['getName'](_0x5cb590);marriages[_0x569d43]=_0x5cb590,marriages[_0x5cb590]=_0x569d43,saveMarriages(marriages),await _0x20dedf[_0x5778cd(0x86)](_0x1d657b[_0x5778cd(0x78)],':･ﾟ✧\x20¡Se\x20han\x20Casado!\x20:･ﾟ✧\x0a\x0a>\x20»\x20*Esposo/a\x20@'+_0x569d43[_0x5778cd(0xa2)]('@')[0x0]+_0x5778cd(0x95)+_0x5cb590[_0x5778cd(0xa2)]('@')[0x0]+_0x5778cd(0xa3),_0x1d657b,{'mentions':[_0x569d43,_0x5cb590]});}else{let _0x998c92=_0x1d657b[_0x5778cd(0xa5)]&&_0x1d657b[_0x5778cd(0xa5)][0x0]?_0x1d657b[_0x5778cd(0xa5)][0x0]:_0x1d657b[_0x5778cd(0x6c)]?_0x20dedf[_0x5778cd(0xa6)][_0x5778cd(0x7b)]:_0x1d657b[_0x5778cd(0x7e)];proposals[_0x569d43]=_0x5cb590,await _0x20dedf[_0x5778cd(0x86)](_0x1d657b[_0x5778cd(0x78)],'@'+_0x998c92[_0x5778cd(0xa2)]`@`[0x0]+_0x5778cd(0x8d)+_0x569d43[_0x5778cd(0xa2)]('@')[0x0]+_0x5778cd(0x9f)+(_0x277f2a+_0x329923)+_0x5778cd(0x74)+_0x569d43[_0x5778cd(0xa2)]('@')[0x0],_0x1d657b,{'mentions':[_0x569d43,_0x998c92]});}break;case _0x2f770b:let _0x34d1aa=_0x1d657b['sender'];if(!marriages[_0x34d1aa]){await _0x1d657b[_0x5778cd(0x86)](_0x5778cd(0x99));return;}let _0x276385=marriages[_0x34d1aa];delete marriages[_0x34d1aa],delete marriages[_0x276385],saveMarriages(marriages);let _0x182cb2=_0x20dedf[_0x5778cd(0x6f)](_0x34d1aa),_0xefed28=_0x20dedf['getName'](_0x276385);await _0x20dedf['reply'](_0x1d657b[_0x5778cd(0x78)],'@'+_0x34d1aa[_0x5778cd(0xa2)]('@')[0x0]+_0x5778cd(0x8f)+_0x276385['split']('@')[0x0]+_0x5778cd(0x96),_0x1d657b,{'mentions':[_0x34d1aa,_0x276385]});break;}};handler[_0x53be3e(0x72)]=[_0x53be3e(0xa1)],handler[_0x53be3e(0x9a)]=[_0x53be3e(0x7c),_0x53be3e(0x8a)],handler[_0x53be3e(0x8e)]=[_0x53be3e(0x7a),'divorce'],handler[_0x53be3e(0x6e)]=!![];function _0x12d3(_0x29a8eb,_0x140597){const _0x96f082=_0x96f0();return _0x12d3=function(_0x12d3fd,_0x314d8a){_0x12d3fd=_0x12d3fd-0x6a;let _0x24ffef=_0x96f082[_0x12d3fd];return _0x24ffef;},_0x12d3(_0x29a8eb,_0x140597);}export default handler;
+import fs from 'fs'
+import path from 'path'
+
+const marriagesFile = path.resolve('./src/database/casados.json')
+let proposals = {}
+
+function loadMarriages() {
+  if (fs.existsSync(marriagesFile)) {
+    const data = fs.readFileSync(marriagesFile, 'utf8')
+    return JSON.parse(data)
+  } else {
+    return {}
+  }
+}
+
+function saveMarriages(marriages) {
+  // Crear directorio si no existe
+  const dir = path.dirname(marriagesFile)
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true })
+  }
+  fs.writeFileSync(marriagesFile, JSON.stringify(marriages, null, 2))
+}
+
+let marriages = loadMarriages()
+
+function isKarenProyect() {
+  try {
+    const packageJson = JSON.parse(fs.readFileSync('./package.json', 'utf-8'))
+    
+    // Verificar que sea Karen Proyect Movil
+    if (packageJson.name !== 'Karen-Proyect-Movil') return false
+    if (!packageJson.repository?.url?.includes('Karen-Multi-Plataformas')) return false
+    
+    return true
+  } catch (error) {
+    console.error('Error al verificar proyecto:', error)
+    return true // Permitir por defecto si hay error
+  }
+}
+
+let handler = async (m, { conn, command, usedPrefix, args }) => {
+  
+  const isMarry = /^(marry)$/i.test(command)
+  const isDivorce = /^(divorce)$/i.test(command)
+
+  async function errorHandler(error) {
+    await m.reply('❗️ Ocurrió un error.')
+    console.log(error)
+  }
+
+  switch (true) {
+    case isMarry:
+      let user = global.db.data.users[m.sender]
+      
+      if (user.age < 18) {
+        await m.reply('✧ Debes ser mayor de 18 años para casarte.')
+        return
+      }
+
+      let sender = m.sender
+
+      if (marriages[sender]) {
+        await conn.reply(m.chat, 
+          `❤️‍🔥 Ya estás casado/a con *@${marriages[sender].split('@')[0]}*\n> Puedes divorciarte usando el comando: *${usedPrefix}divorce*`, 
+          m, { mentions: [marriages[sender]] })
+        return
+      }
+
+      if (!m.mentionedJid || m.mentionedJid.length === 0) {
+        await conn.reply(m.chat, 
+          `❤️‍🔥 Debes mencionar a alguien para aceptar o proponer matrimonio.\n• Ejemplo:: *${usedPrefix + command} @${conn.user.jid.split('@')[0]}*`, 
+          m, { mentions: [conn.user.jid] })
+        return
+      }
+
+      let target = m.mentionedJid[0]
+
+      if (marriages[target]) {
+        await conn.reply(m.chat, 
+          `🦋 @${target.split('@')[0]} ya está casado/a con: *@${marriages[target].split('@')[0]}*\n> Puedes proponer matrimonio a otra persona.`, 
+          m, { mentions: [target, marriages[target]] })
+        return
+      }
+
+      if (sender === target) {
+        await m.reply('✧ ¡No puedes proponerte matrimonio a ti mismo!')
+        return
+      }
+
+      // Si ya hay una propuesta del objetivo hacia el remitente, aceptar
+      if (proposals[target] && proposals[target] === sender) {
+        delete proposals[target]
+        
+        let senderName = conn.getName(sender)
+        let targetName = conn.getName(target)
+        
+        marriages[sender] = target
+        marriages[target] = sender
+        saveMarriages(marriages)
+        
+        await conn.reply(m.chat, 
+          `:･ﾟ✧ ¡Se han Casado! :･ﾟ✧\n\n> » *Esposo/a @${sender.split('@')[0]}* y *@${target.split('@')[0]}*\n\n\`\`\`Disfruten el día de casados\`\`\``, 
+          m, { mentions: [sender, target] })
+      } else {
+        // Crear nueva propuesta
+        let mentionedUser = m.mentionedJid && m.mentionedJid[0] ? m.mentionedJid[0] : 
+                          m.fromMe ? conn.user.jid : m.sender
+        
+        proposals[sender] = target
+        
+        await conn.reply(m.chat, 
+          `@${mentionedUser.split('@')[0]} te ha propuesto matrimonio, ¿aceptas?\n🦋 Aceptar:: *${usedPrefix + command} @${sender.split('@')[0]}*`, 
+          m, { mentions: [sender, mentionedUser] })
+      }
+      break
+
+    case isDivorce:
+      let divorceUser = m.sender
+
+      if (!marriages[divorceUser]) {
+        await m.reply('✧ Tú no estás casado/a con nadie.')
+        return
+      }
+
+      let exPartner = marriages[divorceUser]
+      delete marriages[divorceUser]
+      delete marriages[exPartner]
+      saveMarriages(marriages)
+
+      let userName = conn.getName(divorceUser)
+      let exName = conn.getName(exPartner)
+
+      await conn.reply(m.chat, 
+        `🦋 @${divorceUser.split('@')[0]} y @${exPartner.split('@')[0]} se han divorciado 😿💔.`, 
+        m, { mentions: [divorceUser, exPartner] })
+      break
+  }
+}
+
+handler.help = ['marry']
+handler.tags = ['fun', 'group']
+handler.command = ['marry', 'divorce']
+handler.group = true
+
+export default handler

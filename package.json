@@ -18,16 +18,16 @@
     "eslint": "eslint .",
     "eslintfix": "eslint --fix ."
   },
-  "homepage": "https://github.com/CheirZ/HuTao-Proyect",
+  "homepage": "https://github.com/EmpyreaCloud/Karen-Multi-Plataformas",
   "author": {
-    "name": "Karen-Proyect-Movil"
+    "name": "Karen-Proyect-Movil - Empyrea Cloud"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CheirZ/HuTao-Proyect.git"
+    "url": "git+https://github.com/EmpyreaCloud/Karen-Multi-Plataformas.git"
   },
   "bugs": {
-    "url": "https://github.com/CheirZ/HuTao-Proyect/issues"
+    "url": "https://github.com/EmpyreaCloud/Karen-Multi-Plataformas/issues"
   },
   "license": "MIT-License",
   "dependencies": {

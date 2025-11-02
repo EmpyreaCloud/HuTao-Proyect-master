@@ -17,6 +17,35 @@ clearTimeout(this)
 resolve()
 }, ms))
 
+// Rate Limiting System para Karen Proyect Movil
+const rateLimits = new Map()
+const RATE_LIMIT_WINDOW = 60000 // 1 minuto
+const MAX_COMMANDS_PER_MINUTE = 20
+
+function checkRateLimit(userId) {
+  const now = Date.now()
+  const userLimits = rateLimits.get(userId) || { count: 0, resetTime: now + RATE_LIMIT_WINDOW }
+  
+  if (now > userLimits.resetTime) {
+    userLimits.count = 1
+    userLimits.resetTime = now + RATE_LIMIT_WINDOW
+  } else {
+    userLimits.count++
+  }
+  
+  rateLimits.set(userId, userLimits)
+  return userLimits.count <= MAX_COMMANDS_PER_MINUTE
+}
+
+// Error Handler mejorado
+function handleError(error, context = 'Unknown') {
+  if (global.debugMode) {
+    console.error(`[${context}] Error:`, error)
+  } else {
+    console.error(`[${context}] Error: ${error.message}`)
+  }
+}
+
 /**
  * Handle messages upsert
  * @param {import('@adiwajshing/baileys').BaileysEventMap<unknown>['messages.upsert']} groupsUpdate 
@@ -439,6 +468,14 @@ if (plugin.private && m.isGroup) {
 fail('private', m, this)
 continue
 }
+// Verificar modo mantenimiento (Karen Proyect Movil)
+if (global.db.data.settings[this.user.jid]?.maintenanceMode && !isOwner && !isROwner) {
+const maintenanceMsg = global.db.data.settings[this.user.jid]?.maintenanceMessage || 
+  '🔧 Karen Proyect Movil está en mantenimiento. El bot estará disponible pronto.'
+m.reply(maintenanceMsg)
+continue
+}
+
 if (plugin.register == true && _user.registered == false) { 
 fail('unreg', m, this)
 continue
@@ -449,8 +486,14 @@ let xp = 'exp' in plugin ? parseInt(plugin.exp) : 10
 if (xp > 2000)
 m.reply('Exp limit') 
 else               
+// Rate Limiting Check
+if (!isPrems && !checkRateLimit(m.sender)) {
+conn.reply(m.chat, `⏰ Has superado el límite de comandos por minuto. Espera un momento antes de usar más comandos.`, m)
+continue
+}
+
 if (!isPrems && plugin.money && global.db.data.users[m.sender].money < plugin.money * 1) {
-conn.reply(m.chat, `❮💰❯ 𝗡𝗼 𝘁𝗶𝗲𝗻𝗲𝘀 𝘀𝘂𝗳𝗶𝗰𝗶𝗲𝗻𝘁𝗲𝘀 𝗛𝘂𝘁𝗮𝗼𝗖𝗼𝗶𝗻𝘀 𝗽𝗮𝗿𝗮 𝘂𝘀𝗮𝗿 𝗲𝘀𝘁𝗲 𝗰𝗼𝗺𝗮𝗻𝗱𝗼.`, m, rcanal)       
+conn.reply(m.chat, `❮💰❯ 𝗡𝗼 𝘁𝗶𝗲𝗻𝗲𝘀 𝘀𝘂𝗳𝗶𝗰𝗶𝗲𝗻𝘁𝗲𝘀 �����𝗖𝗼𝗶𝗻𝘀 𝗽𝗮𝗿𝗮 𝘂𝘀𝗮𝗿 𝗲𝘀𝘁𝗲 𝗰𝗼𝗺𝗮𝗻𝗱𝗼.`, m, rcanal)       
 continue     
 }
 
@@ -494,23 +537,27 @@ if (!isPrems)
 m.moras = m.moras || plugin.moras || false
 m.money = m.money || plugin.money || false
 } catch (e) {
-// Error occured
+// Error mejorado para Karen Proyect Movil
 m.error = e
-console.error(e)
+handleError(e, `Plugin: ${name}`)
 if (e) {
 let text = format(e)
 for (let key of Object.values(global.APIKeys))
 text = text.replace(new RegExp(key, 'g'), 'Admin')
-if (e.name)
-/*for (let [jid] of global.owner.filter(([number, _, isDeveloper]) => isDeveloper && number)) {
-let data = (await conn.onWhatsApp(jid))[0] || {}
-if (data.exists)
-m.reply(`⧋〘📕 𝗘𝗥𝗥𝗢𝗥 │ 𝗙𝗔𝗟𝗟𝗢 📕〙⧋\n\n❒ 𝗘𝗥𝗥𝗢𝗥:\n\`\`\`${format(e)}\`\`\`\n`.trim(), data.jid)
-}*/
-try {
-  m.reply(text)
-} catch (replyError) {
-  console.error('Error sending reply:', replyError)
+
+// Solo mostrar errores detallados si debugMode está activo
+if (global.debugMode) {
+  try {
+    m.reply(`⚠️ Error en comando: ${command}\n\`\`\`${text.slice(0, 500)}...\`\`\``)
+  } catch (replyError) {
+    handleError(replyError, 'Reply Error')
+  }
+} else {
+  try {
+    m.reply('⚠️ Ocurrió un error al procesar el comando. Intenta nuevamente.')
+  } catch (replyError) {
+    handleError(replyError, 'Reply Error')
+  }
 }
 }} finally {
 
