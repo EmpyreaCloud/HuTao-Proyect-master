@@ -40,7 +40,7 @@ global.waitttt = 'ꨄ︎ 🅱︎🅰︎🅹︎🅰︎🅽︎🅳︎🅾︎ 🆃�
 
 var grupo = 'https://chat.whatsapp.com/KxHaM2J0NWPDR4RU24OmFw'  
 
-global.redes = "https://github.com/CheirZ"
+global.redes = "https://github.com/EmpyreaCloud"
 
 let category = "imagen"
 const db = './src/db.json'

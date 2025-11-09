@@ -39,7 +39,7 @@ const defaultMenu = {
 ┏━━━━━━━━━━━━━━━━━━━┓
 ┃ 📊 *INFORMACIÓN DEL BOT*
 ┣━━━━━━━━━━━━━━━━━━━┫
-┃ 👤 *Creador:* CheirZ
+┃ 👤 *Creador:* EmpyreaCloud
 ┃ 🔧 *Modo:* Público
 ┃ 📱 *Versión:* Multi Device
 ┃ ⏰ *Activo:* %muptime
@@ -74,7 +74,7 @@ const defaultMenu = {
 ┃ 💡 *Consejo:* Usa los comandos con
 ┃ responsabilidad y respeta a otros usuarios
 ┃
-┃ 🎯 *Desarrollado con ❤️ por CheirZ*
+┃ 🎯 *Desarrollado con ❤️ por EmpyreaCloud*
 ┗━━━━━━━━━━━━━━━━━━━┛
 
 > *Karen Multi-Plataformas Bot - Tu asistente virtual de confianza* ✨`,

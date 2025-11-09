@@ -41,7 +41,7 @@ const androidMenu = {
 ▸ %greeting
 
 ┌─[ ⚡ SYSTEM STATUS ]─┐
-│ ADMIN: CheirZ
+│ ADMIN: EmpyreaCloud
 │ MODE: Android Optimized
 │ VERSION: Multi-Device
 │ UPTIME: %muptime
@@ -77,7 +77,7 @@ const androidMenu = {
 ▸ Máximo rendimiento
 
 ▸ Neural Network System
-  Developed by CheirZ
+  Developed by EmpyreaCloud
 
 ▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃
 █  © HUTAO ANDROID    █

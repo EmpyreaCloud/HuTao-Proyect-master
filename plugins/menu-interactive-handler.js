@@ -83,8 +83,8 @@ Para configurar el bot en grupos:
       response = `🆘 *AYUDA Y SOPORTE*
 
 📞 *CONTACTO:*
-• Creador: CheirZ
-• GitHub: https://github.com/CheirZ
+• Creador: EmpyreaCloud
+• GitHub: https://github.com/EmpyreaCloud
 
 📢 *CANALES OFICIALES:*
 • Canal principal: ${global.channelURL || 'No configurado'}

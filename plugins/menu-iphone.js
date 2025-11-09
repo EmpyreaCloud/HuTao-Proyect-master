@@ -38,7 +38,7 @@ const iphoneMenu = {
 HOLA *%name*! %greeting
 
 --- SYSTEM STATUS ---
-ADMIN: CheirZ
+ADMIN: EmpyreaCloud
 MODE: iPhone Optimized
 VERSION: Multi-Device
 UPTIME: %muptime
@@ -71,7 +71,7 @@ https://whatsapp.com/channel/ejemplo
 ▸ Respeta la comunidad
 
 ▸ Neural Networks System
-▸ Developed by CheirZ
+▸ Developed by EmpyreaCloud
 
 ========================
 © HUTAO CYBER SYSTEM

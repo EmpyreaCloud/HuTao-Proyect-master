@@ -71,7 +71,7 @@ ${usedPrefix}ping - Connection
           title: "📱 Karen Multi-Plataformas Mobile - iPhone Compatible",
           body: "⚡ Cyber System - iPhone Optimized",
           thumbnailUrl: pp,
-          sourceUrl: global.channelURL || "https://github.com/CheirZ",
+          sourceUrl: global.channelURL || "https://github.com/EmpyreaCloud",
           mediaType: 1,
           showAdAttribution: false,
           renderLargerThumbnail: true

@@ -50,7 +50,7 @@ HOLA *%name*! %greeting
 └────────────────────────────────┘
 
 ┌─ ⚡ SYSTEM STATUS ─┐
-│ ADMIN: CheirZ
+│ ADMIN: EmpyreaCloud
 │ MODE: [PUBLIC]  
 │ VERSION: Multi-Device
 │ UPTIME: %muptime
